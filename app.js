@@ -1,3 +1,4 @@
+require("dotenv").config();  
 const express = require('express');
 const mongoose = require('mongoose');
 const session = require('express-session');
@@ -9,18 +10,14 @@ const prakritiRoutes = require('./routes/prakriti');
 const app = express();
 
 // MongoDB Connection
-// mongoose.connect('mongodb://localhost:27017/ayurbot');
-mongoose.connect('mongodb://localhost:27017/ayurbot', {
-    useNewUrlParser: true,
-    useUnifiedTopology: true
-})
+mongoose.connect(process.env.MONGO_URI)
 .then(() => {
-    console.log('Successfully connected to DB');
+    console.log("Connected to MongoDB Atlas");
 })
 .catch(err => {
-    console.error('DB connection error:', err.message);
-    process.exit(1);
+    console.error("Atlas DB connection error:", err.message);
 });
+
 
 
 
